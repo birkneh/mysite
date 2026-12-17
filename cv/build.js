@@ -47,7 +47,7 @@ const footer = `
   console.log('Wrote ' + out + ' (updated ' + updated + ')');
 
   // Point every "Download CV" link at a new ?v= so browsers fetch the new PDF instead of a cached one.
-  const v = new Date(updated + ' UTC').toISOString().slice(0, 10);
+  const v = new Date().toISOString().slice(0, 16).replace(/[-:]/g, '').replace('T', '-'); // build time, e.g. 20261217-0705
   const root = path.join(here, '..');
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
     const p = path.join(dir, e.name);
