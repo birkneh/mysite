@@ -45,4 +45,18 @@ const footer = `
   });
   await browser.close();
   console.log('Wrote ' + out + ' (updated ' + updated + ')');
+
+  // Point every "Download CV" link at a new ?v= so browsers fetch the new PDF instead of a cached one.
+  const v = new Date(updated + ' UTC').toISOString().slice(0, 10);
+  const root = path.join(here, '..');
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory() && !e.name.startsWith('.') && e.name !== 'cv') return walk(p);
+    if (!e.name.endsWith('.html')) return;
+    const s = fs.readFileSync(p, 'utf8');
+    const t = s.replace(/Tadesse_CV\.pdf(\?v=[^"]*)?"/g, 'Tadesse_CV.pdf?v=' + v + '"');
+    if (t !== s) fs.writeFileSync(p, t);
+  });
+  walk(root);
+  console.log('CV links now use ?v=' + v);
 })();
