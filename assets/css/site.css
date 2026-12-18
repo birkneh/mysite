@@ -80,7 +80,7 @@ p { margin: 0 0 1em; }
   max-width: var(--wrap); margin: 0 auto; padding: 0.75rem 1.5rem;
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
-.brand { margin: 0; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.005em; }
+.brand { margin: 0; white-space: nowrap; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.005em; }
 .brand a { color: var(--ink); text-decoration: none; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0.1rem; }
 .site-nav a {
@@ -100,13 +100,13 @@ p { margin: 0 0 1em; }
 .section-title-row h2 { margin: 0; }
 .section-title-row a { font-weight: 600; font-size: 0.93rem; }
 
-/* homepage: section title in a left rail, content on the right, one rule across the top */
-.rail {
-  max-width: var(--wrap); margin: 0 auto; padding: 3.2rem 1.5rem 0;
-  display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); gap: 2.5rem;
+/* homepage sections: title row with its link on the right, full-width content below */
+.rail { max-width: var(--wrap); margin: 0 auto; padding: 3.4rem 1.5rem 0; }
+.rail-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  border-bottom: 1px solid var(--line-strong); padding-bottom: 0.7rem; margin-bottom: 1.3rem;
 }
-.rail + .rail .rail-head, .rail + .rail .rail-body { border-top: 1px solid var(--line); padding-top: 1.4rem; }
-.rail-head h2 { margin: 0 0 0.5rem; font-size: 1.6rem; }
+.rail-head h2 { margin: 0; font-size: 1.7rem; }
 .rail-head a { font-weight: 600; font-size: 0.93rem; }
 .rail-body { min-width: 0; }
 
@@ -374,17 +374,18 @@ button.button { font: inherit; font-weight: 600; font-size: 0.94rem; cursor: poi
 }
 
 /* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+}
 @media (max-width: 1000px) {
-  .site-nav a { padding: 0.35rem 0.45rem; font-size: 0.9rem; }
+  .header-inner { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+  .site-nav { margin-left: -0.65rem; }
 }
 
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; padding-top: 2.6rem; gap: 2rem; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .facts li:nth-child(3) { padding-left: 0; border-left: 0; }
-  .rail { grid-template-columns: 1fr; gap: 0.6rem; }
-  .rail + .rail .rail-body { border-top: 0; padding-top: 0.6rem; }
-  .rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
   .pillars, .two-col, .contact { grid-template-columns: 1fr; }
   .contact { gap: 2rem; }
   .two-col { gap: 0; }
@@ -396,10 +397,11 @@ button.button { font: inherit; font-weight: 600; font-size: 0.94rem; cursor: poi
   body { font-size: 1rem; }
   .header-inner { flex-direction: column; align-items: flex-start; gap: 0.3rem; padding: 0.6rem 1rem; }
   .site-header { position: static; }
+  .site-nav { margin-left: -0.5rem; }
   .site-nav a { padding: 0.3rem 0.5rem; }
-  .site-nav a:first-child { padding-left: 0; }
   .site-main { padding: 1.8rem 1rem 3rem; }
-  .rail { padding: 2.4rem 1rem 0; }
+  .rail { padding: 2.6rem 1rem 0; }
+  .rail-head h2 { font-size: 1.5rem; }
   .hero { padding: 2rem 1rem 1.6rem; }
   .facts { padding: 0 1rem; }
   .facts li { padding-right: 0.6rem; }
