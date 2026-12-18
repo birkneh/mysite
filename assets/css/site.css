@@ -170,14 +170,17 @@ button.button { font: inherit; font-weight: 600; font-size: 0.94rem; cursor: poi
 
 .facts {
   max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   list-style: none;
 }
 .facts li {
   margin: 0; padding: 1.2rem 1.2rem 1.6rem 0; color: var(--petrol-ink); font-size: 0.9rem; line-height: 1.4;
   border-top: 1px solid rgba(207, 224, 227, 0.22);
 }
-.facts li + li { padding-left: 1.2rem; border-left: 1px solid rgba(207, 224, 227, 0.22); }
+.facts li + li { padding-left: 1.1rem; border-left: 1px solid rgba(207, 224, 227, 0.22); }
+.facts a { color: inherit; text-decoration: none; display: block; }
+.facts a:hover strong, .facts a:focus-visible strong { color: var(--ochre); }
+.facts a:hover { text-decoration: underline; text-decoration-color: rgba(207, 224, 227, 0.5); }
 .facts strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.75rem; color: #fff; line-height: 1.15; margin-bottom: 0.15rem; }
 
 /* ---------- work areas ---------- */
@@ -384,8 +387,8 @@ button.button { font: inherit; font-weight: 600; font-size: 0.94rem; cursor: poi
 
 @media (max-width: 960px) {
   .hero { grid-template-columns: 1fr; padding-top: 2.6rem; gap: 2rem; }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .facts li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts li:nth-child(4) { padding-left: 0; border-left: 0; }
   .pillars, .two-col, .contact { grid-template-columns: 1fr; }
   .contact { gap: 2rem; }
   .two-col { gap: 0; }
@@ -405,8 +408,10 @@ button.button { font: inherit; font-weight: 600; font-size: 0.94rem; cursor: poi
   .hero { padding: 2rem 1rem 1.6rem; }
   .facts { padding: 0 1rem; }
   .facts li { padding-right: 0.6rem; }
-  .facts li + li { padding-left: 0.8rem; }
-  .facts li:nth-child(3) { padding-left: 0; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts li + li { padding-left: 0.8rem; border-left: 1px solid rgba(207, 224, 227, 0.22); }
+  .facts li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .facts li:nth-child(even) { padding-left: 0.8rem; border-left: 1px solid rgba(207, 224, 227, 0.22); }
   .facts strong { font-size: 1.5rem; }
   .hero-photo img { width: 56px; height: 56px; }
   .block { padding-top: 3rem; }
@@ -433,3 +438,6 @@ button.button { font: inherit; font-weight: 600; font-size: 0.94rem; cursor: poi
 /* keep the footer at the bottom on short pages */
 body { display: flex; flex-direction: column; min-height: 100vh; }
 .site-main { flex: 1 0 auto; width: 100%; }
+
+.scholar-metrics { font-size: 0.98rem; }
+.scholar-metrics strong { color: var(--ink); }
