@@ -423,3 +423,13 @@ button.button { font: inherit; font-weight: 600; font-size: 0.94rem; cursor: poi
   .offer-grid, .offer-grid-2, .kit { grid-template-columns: 1fr; }
   .cta-band { padding: 1.6rem 1.2rem; }
 }
+
+/* ---------- coming-soon pages ---------- */
+.coming-soon { max-width: 44rem; padding: 3rem 0 4rem; }
+.coming-soon-tag { display: inline-block; margin: 0 0 1.2rem; padding: 0.15rem 0.7rem; border-radius: 999px;
+  background: #fdf1d6; color: var(--ochre-deep); font-weight: 600; font-size: 0.9rem; }
+.coming-soon .lead { margin-bottom: 0.8rem; }
+
+/* keep the footer at the bottom on short pages */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+.site-main { flex: 1 0 auto; width: 100%; }
